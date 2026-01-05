@@ -187,6 +187,51 @@ Other Multispectral
 Hyperspectral Sensors
 ---------------------
 
+PACE OCI
+^^^^^^^^
+
+.. list-table::
+   :widths: 20 30 50
+   :header-rows: 1
+
+   * - Sensor
+     - Input Format
+     - Notes
+   * - PACE OCI
+     - L1B/L2 NetCDF
+     - 286 bands (340-2260 nm), ~1 km resolution
+
+**Sensor ID:** ``PACE_OCI``
+
+NASA's Plankton, Aerosol, Cloud, ocean Ecosystem (PACE) mission carries the Ocean Color Instrument (OCI), a hyperspectral radiometer covering UV to SWIR wavelengths. ACOLITE supports both L1B and L2 processing.
+
+**Key Settings:**
+
+.. code-block:: text
+
+   # Recommended to use with spatial subset due to data volume
+   limit=south,west,north,east
+   # or
+   polygon=/path/to/polygon.geojson
+
+   # Dark spectrum fitting for aerosol correction
+   dsf_aot_estimate=tiled
+   dsf_wave_range=1200,2300
+
+   # Tile merging for adjacent granules
+   merge_tiles=True
+
+**Notes:**
+
+- Processing is recommended with a spatial subset (``limit`` or ``polygon``) due to large data volumes
+- Supports tile merging for adjacent granules
+- L1B data is converted to L1R format for ACOLITE processing
+- L2 data can also be ingested directly
+- Calibration gains from NASA OCSSW are available
+
+Other Hyperspectral
+^^^^^^^^^^^^^^^^^^^
+
 .. list-table::
    :widths: 20 30 50
    :header-rows: 1
@@ -356,9 +401,6 @@ Other Sensors
    * - Sensor
      - Input Format
      - Notes
-   * - PACE OCI
-     - NetCDF
-     - Hyperspectral ocean color
    * - AVHRR
      - NetCDF
      - Historical ocean color
